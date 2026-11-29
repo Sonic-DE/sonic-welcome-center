@@ -11,12 +11,10 @@ The SonicDE welcome app that greets you on first login and helps you get set up.
 ## 6.8.0 (2026-10-20)
 
 - Longer text on the Welcome page now stays within the page instead of spilling over the edge.
-- Behind the scenes: updated to build against SonicDE 6.8.0 and a version number update.
 
 ## 6.7.5 (2026-09-12)
 
 - Fewer legacy compatibility packages are needed: the old Plasma and Qt 5 support libraries are no longer required.
-- Behind the scenes: version number update.
 
 ## 6.7.4.1 (2026-08-20)
 
