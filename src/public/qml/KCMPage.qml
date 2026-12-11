@@ -6,8 +6,8 @@
  */
 
 import QtQuick
-import QtQuick.Layouts
 
+import org.kde.ki18n
 import org.kde.kirigami as Kirigami
 
 import org.kde.plasma.welcome as Welcome
@@ -24,8 +24,10 @@ Welcome.Page
     rightPadding: 0
     bottomPadding: 0
 
-    flickable: module.kcm?.mainUi.flickable ?? null
-    actions: module.kcm?.mainUi.actions ?? null
+    readonly property Kirigami.PageRow _pageStack: container.Kirigami.PageStack.pageStack as Kirigami.PageRow
+
+    flickable: (module.kcm?.mainUi as Kirigami.Page)?.flickable ?? null
+    actions: (module.kcm?.mainUi as Kirigami.Page)?.actions ?? null
 
     onActiveFocusChanged: {
         if (activeFocus) {
@@ -37,10 +39,10 @@ Welcome.Page
         Connections {
             target: module.kcm
             function onPagePushed(page) {
-                pageStack.layers.push(page);
+                container._pageStack.layers.push(page);
             }
             function onPageRemoved() {
-                pageStack.layers.pop(); //PROBABLY THIS SHOULDN't BE SUPPORTED
+                container._pageStack.layers.pop(); //PROBABLY THIS SHOULDN't BE SUPPORTED
             }
             function onNeedsSaveChanged () {
                 if (module.kcm.needsSave) {
@@ -49,22 +51,13 @@ Welcome.Page
             }
         },
         Connections {
-            target: pageStack
+            target: container._pageStack
             function onPageRemoved(page) {
                 if (module.kcm.needsSave) {
                     module.kcm.save();
                 }
                 if (page === container) {
                     page.destroy();
-                }
-            }
-        },
-        Connections {
-            target: module.kcm
-            function onCurrentIndexChanged(index) {return;
-                const index_with_offset = index + 1;
-                if (index_with_offset !== pageStack.currentIndex) {
-                    pageStack.currentIndex = index_with_offset;
                 }
             }
         }
@@ -78,7 +71,7 @@ Welcome.Page
         visible: module.kcm === null
 
         icon.name: "tools-report-bug"
-        text: i18n("This settings module could not be loaded")
+        text: KI18n.i18n("This settings module could not be loaded")
         explanation: module.errorString
     }
 
