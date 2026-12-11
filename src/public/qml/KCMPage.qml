@@ -103,5 +103,14 @@ Welcome.Page
         }
     }
 
-    onPathChanged: load()
+    property bool _completed: false
+
+    // Load once "show" is known, so a hidden page never loads its module
+    onPathChanged: if (_completed && show) load()
+    Component.onCompleted: {
+        _completed = true;
+        if (show) {
+            load();
+        }
+    }
 }

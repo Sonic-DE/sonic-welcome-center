@@ -2,6 +2,10 @@
 
 The SonicDE welcome app that greets you on first login and helps you get set up.
 
+## Unreleased
+
+- Behind the scenes: no more error message in the log at every start when the usage-sharing settings page isn't installed.
+
 ## 6.8.2 (2026-11-10)
 
 - Now presents itself with SonicDE names and identity throughout the desktop.
