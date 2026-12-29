@@ -2,8 +2,9 @@
 
 The SonicDE welcome app that greets you on first login and helps you get set up.
 
-## Unreleased
+## 6.8.4 (2026-12-29)
 
+- Cleaned up the Sonron welcome illustration so it blends cleanly with the page.
 - Behind the scenes: no more error message in the log at every start when the usage-sharing settings page isn't installed, and tidier code for embedded settings pages.
 
 ## 6.8.2 (2026-11-10)
